@@ -160,7 +160,7 @@ if (controls) {
    document.getElementById('instructions')?.appendChild(copy);
 }
 blocker?.addEventListener('click', () => {
-   if (game.state === GameState.PLAYING) controller.lock();
+   if (game.inMatch) controller.lock();
 });
 
 onResize(() => {
