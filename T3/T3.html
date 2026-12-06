@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+   <meta charset="utf-8">
+   <title>T3 - First-Person Action-Adventure - Castelo de Bodiam</title>
+   <link rel="shortcut icon" href="../favicon.ico">
+   <link rel="stylesheet" href="../html/resources/default.css">
+   <link rel="stylesheet" href="style.css">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+   <script async src="https://unpkg.com/es-module-shims@1.3.6/dist/es-module-shims.js"></script>
+   <script type="importmap">
+      { "imports": { "three": "../build/three.module.js" } }
+   </script>
+
+   <section id="loading-screen">
+      <div class="loading-panel">
+         <h1>Castelo de Bodiam</h1>
+         <p class="loading-subtitle">T3 - First-Person Action-Adventure</p>
+         <div id="loading-bar" class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="loading-fill"></div>
+         </div>
+         <p class="loading-status"><span id="loading-label">Carregando...</span> <span id="loading-count"></span></p>
+         <ul id="loading-errors" hidden></ul>
+         <button id="start-button" type="button" disabled>Carregando...</button>
+         <table id="controls" class="controls">
+            <tr><td>Mover</td><td>W A S D / setas</td></tr>
+            <tr><td>Correr</td><td>Shift</td></tr>
+            <tr><td>Pular</td><td>Espa&ccedil;o</td></tr>
+            <tr><td>Olhar</td><td>Mouse</td></tr>
+            <tr><td>Atirar</td><td>Bot&atilde;o esquerdo</td></tr>
+            <tr><td>Escudo</td><td>Segurar o bot&atilde;o direito</td></tr>
+            <tr><td>C&acirc;mera orbital</td><td>C</td></tr>
+            <tr><td>Dia / noite</td><td>H</td></tr>
+            <tr><td>Todas as chaves / voltar</td><td>K</td></tr>
+            <tr><td>Invencibilidade</td><td>G</td></tr>
+            <tr><td>M&uacute;sica liga / desliga</td><td>Q</td></tr>
+            <tr><td>Pausar</td><td>ESC</td></tr>
+         </table>
+      </div>
+   </section>
+
+   <div id="blocker" class="hidden">
+      <div id="instructions">
+         <h1>Pausado</h1>
+         <p class="cta" id="cta">Clique para continuar</p>
+      </div>
+   </div>
+
+   <div id="crosshair" aria-hidden="true"></div>
+
+   <div id="hud"></div>
+
+   <div id="keys" aria-label="Chaves"></div>
+
+   <div id="fade" aria-hidden="true"></div>
+
+   <div id="webgl-output">
+      <script type="module" src="main.js"></script>
+   </div>
+   <div id="hit-vignette" aria-hidden="true"></div>
+   <div id="hp" class="hidden" aria-label="Vida">
+      <div id="hp-trail"></div>
+      <div id="hp-fill"></div>
+      <span id="hp-invincible" class="hidden">INVENC&Iacute;VEL</span>
+   </div>
+   <div id="message" class="hidden" role="status"></div>
+   <div id="end-screen" class="hidden">
+      <h1 id="end-title"></h1>
+      <p id="end-detail"></p>
+      <button id="end-button" type="button"></button>
+   </div>
+</body>
+</html>
